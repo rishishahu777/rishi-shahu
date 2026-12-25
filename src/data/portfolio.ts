@@ -69,8 +69,7 @@ export const PROFILE = {
     'Engineer working at the intersection of edge AI, connected IoT devices, and verifiable blockchain software.',
   hardware: 'ESP32 · ESP8266 · Arduino',
   publicRepoCount: 13,
-  portraitUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBIU6x0w71y9bZkh3LbzrOe0DvqvQfEEns_V0ADlImcowBM1PjnhxV9tQIRsD-hu6e1WLKhmI8MkCPwlH4lLaULV48wnytWBlg_gsu9zVkyABp8ANybbIyFcs_IxsKD7191PeVoyMJ4tCc-sm_X4yavnvf2VGCOcojS1nhsmHBYk4QLkYP7mYLwZwhGJlbpioRw0iy63N3YbKNqRuA6-qPSFZoAfzpHw3ra7N_dd-Orw25t6HHJ1dD8SZo0',
+  portraitUrl: '/assets/rishi-portrait.jpeg',
   musashiUrl:
     '/assets/aistudio/ghost-of-tsushima-7680x4320-14250_5b7a5052.jpeg',
   philosophy: {
