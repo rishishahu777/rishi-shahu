@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ember: #e03422;
+  --color-ember-glow: #ff553f;
+  --color-ember-deep: #b81307;
+
+  --color-light-primary: #b81307;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #dc3220;
+  --color-light-on-primary-container: #fffbff;
+  --color-light-secondary: #a33c2e;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #fe816d;
+  --color-light-on-secondary-container: #731a0f;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-background: #fcf8fb;
+  --color-light-on-background: #1b1b1d;
+  --color-light-surface: #fcf8fb;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f6f3f5;
+  --color-light-surface-container: #f0edf0;
+  --color-light-surface-container-high: #eae7ea;
+  --color-light-surface-container-highest: #e5e1e4;
+  --color-light-on-surface: #1b1b1d;
+  --color-light-on-surface-variant: #5c403b;
+  --color-light-outline: #906f6a;
+  --color-light-outline-variant: #e5bdb7;
+
+  --color-dark-primary: #ffb4a8;
+  --color-dark-on-primary: #680200;
+  --color-dark-primary-container: #b81307;
+  --color-dark-on-primary-container: #fffbff;
+  --color-dark-secondary: #ffb4a8;
+  --color-dark-on-secondary: #630e06;
+  --color-dark-secondary-container: #832519;
+  --color-dark-on-secondary-container: #ff9a8a;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #131315;
+  --color-dark-on-background: #e5e1e4;
+  --color-dark-surface: #131315;
+  --color-dark-surface-container-lowest: #0e0e10;
+  --color-dark-surface-container-low: #1b1b1d;
+  --color-dark-surface-container: #201f21;
+  --color-dark-surface-container-high: #2a2a2c;
+  --color-dark-surface-container-highest: #353437;
+  --color-dark-on-surface: #e5e1e4;
+  --color-dark-on-surface-variant: #c8c6c8;
+  --color-dark-outline: #787679;
+  --color-dark-outline-variant: #303032;
+
+  --font-display: "Playfair", Georgia, serif;
+  --font-hero: "Cormorant Garamond", "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --font-label: "Red Hat Mono", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 32px;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
+    letter-spacing: 0.004em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle sumi-e grain overlay for editorial atmosphere */
+.sumi-grain {
+  background-image: radial-gradient(rgba(229, 225, 228, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+html:not(.dark) .sumi-grain {
+  background-image: radial-gradient(rgba(27, 27, 29, 0.03) 1px, transparent 0);
+}
+
+/* Subtle ink sheen & cursor-tracked ember spotlight on cards */
+.ink-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 52, 34, 0.14),
+    transparent 62%
+  );
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-card:hover {
+  border-color: rgba(224, 52, 34, 0.65);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px -16px rgba(224, 52, 34, 0.28);
+}
+
+.ink-card:hover::before {
+  opacity: 1;
+}
+
+/* Katana light-slash shimmer sweep for primary buttons */
+.ember-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ember-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 232, 224, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ember-btn:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Quiet micro-lift on technical skill chips */
+.skill-chip {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.skill-chip:hover {
+  transform: translateY(-1.5px);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 118, 121, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 52, 34, 0.65);
+}
+
+/* Transparent neon ember-red border frame */
+.neon-radio-frame {
+  position: relative;
+  background: rgba(14, 14, 16, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(224, 52, 34, 0.72);
+  box-shadow:
+    0 0 18px -4px rgba(224, 52, 34, 0.42),
+    0 0 42px -12px rgba(255, 85, 63, 0.24),
+    inset 0 0 26px -14px rgba(224, 52, 34, 0.34);
+  transition:
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.neon-radio-frame.is-playing {
+  border-color: rgba(255, 85, 63, 0.92);
+  box-shadow:
+    0 0 22px -2px rgba(255, 85, 63, 0.58),
+    0 0 54px -10px rgba(224, 52, 34, 0.38),
+    inset 0 0 34px -12px rgba(255, 85, 63, 0.42);
+}
+
+html:not(.dark) .neon-radio-frame {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(200, 36, 20, 0.65);
+  box-shadow:
+    0 0 16px -4px rgba(224, 52, 34, 0.28),
+    0 0 36px -14px rgba(224, 52, 34, 0.18),
+    inset 0 0 20px -12px rgba(224, 52, 34, 0.16);
+}
+
+html:not(.dark) .neon-radio-frame.is-playing {
+  border-color: rgba(224, 52, 34, 0.9);
+  box-shadow:
+    0 0 20px -2px rgba(224, 52, 34, 0.38),
+    0 0 46px -12px rgba(224, 52, 34, 0.24),
+    inset 0 0 26px -12px rgba(224, 52, 34, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ink-card:hover,
+  .skill-chip:hover {
+    transform: none;
+  }
+  .ink-card::before,
+  .ember-btn::after {
+    display: none;
+  }
+}
